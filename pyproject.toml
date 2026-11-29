@@ -1,0 +1,16 @@
+[project]
+name = "publicador-redes-automatico"
+version = "1.0.0"
+description = "Publica um video vertical no Facebook, Instagram, Threads, TikTok, YouTube Shorts, Twitter/X e Bluesky"
+requires-python = ">=3.12"
+
+
+[tool.ruff]
+
+line-length = 120
+target-version = "py312"
+
+
+[tool.ruff.lint]
+
+select = ["E", "F", "I", "B", "UP"]

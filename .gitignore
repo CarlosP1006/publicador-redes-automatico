@@ -1,0 +1,28 @@
+# segredos: nunca sobem
+.env
+/credentials/*
+!/credentials/README.md
+
+# videos e legendas
+/clips/*
+!/clips/README.md
+
+# configuracao pessoal do Claude Code
+CLAUDE.local.md
+.claude/settings.local.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/
+
+# sobras de gravacao atomica dos tokens
+*.part
+
+# editores e sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
