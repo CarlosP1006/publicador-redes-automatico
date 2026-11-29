@@ -192,3 +192,7 @@ src/
 ├── networks/          one file per network, plus meta_graph (shared by the Meta networks) and buffer
 └── scripts/           authorize_drive, save_instagram_token, save_threads_token, save_buffer_token
 ```
+
+## License
+
+[MIT](LICENSE)
