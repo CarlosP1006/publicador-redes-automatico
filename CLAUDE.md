@@ -2,15 +2,15 @@
 
 Publica um vídeo vertical já editado em até 7 redes: 3 pela API da Meta (reel na Página do Facebook,
 reel no Instagram e Threads), 3 pelo Buffer (TikTok, YouTube Shorts e Twitter/X) e o Bluesky pela API dele.
-Sem agendamento, sem banco, sem fila. É sempre manual e sempre uma conversa: o dono fala que tem um
-vídeo, a gente discute a legenda rapidinho, ele fala "posta" e eu publico na hora.
+Sem agendamento, sem banco, sem fila. É sempre manual e sempre uma conversa: o usuário fala que tem um
+vídeo, a gente fecha a legenda, ele dá o ok ("posta") e eu publico na hora.
 
-Preferências pessoais (caminho da venv, hashtags fixas, redes que ele não usa) ficam em `CLAUDE.local.md`,
+Preferências pessoais (caminho da venv, hashtags fixas, redes que o usuário não usa) ficam em `CLAUDE.local.md`,
 quando existir. O que estiver lá vale por cima deste arquivo.
 
 ## Fluxo de publicação (sempre assim)
 
-1. O dono fala o nome do vídeo ou joga o `.mp4` em `clips/` na hora.
+1. O usuário fala o nome do vídeo ou joga o `.mp4` em `clips/` na hora.
 2. Confiro se o arquivo existe em `clips/` (se o nome for parecido, confirmo qual é).
 3. Discutimos a legenda e o título do YouTube (até 100 caracteres). Limites da legenda: até 500
    caracteres por causa do Threads, sem `<` nem `>` por causa do YouTube. O Bluesky aceita 300 e o
@@ -47,7 +47,7 @@ quando existir. O que estiver lá vale por cima deste arquivo.
 
 ## Regras
 
-- Respostas em pt-BR. Código em inglês, logs em pt-BR.
+- Respondo na língua do usuário. Código em inglês, logs em pt-BR.
 - Sem comentários no código.
 - Nunca ler nem mostrar o conteúdo do `.env` nem de `credentials/` sem ele pedir.
 - Depois de mexer em `src/`: `ruff check src --fix && ruff format src`, com o ruff da venv

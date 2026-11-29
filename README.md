@@ -20,15 +20,15 @@ the other. If one network fails, the others keep going.
 
 ## How each network is posted
 
-| Network | Through | Format |
+| Network | Through | Posted as |
 |---|---|---|
-| Facebook | Meta Graph API (`v26.0`) | Reel on the Page |
-| Instagram | Instagram API with Instagram Login | Reel (also shown in the feed) |
+| Facebook | Meta Graph API | Reel on the Page |
+| Instagram | Instagram API | Reel, also shown in the feed |
 | Threads | Threads API | Video post |
 | TikTok | Buffer | Video |
-| YouTube | Buffer | Short (public, not made for kids) |
+| YouTube | Buffer | Public Short |
 | Twitter/X | Buffer | Video post |
-| Bluesky | Bluesky API (AT Protocol) | Video post with clickable links and hashtags |
+| Bluesky | Bluesky API | Video post, with clickable links and hashtags |
 
 Instagram, Threads and the Buffer networks download the video from a public link. To make that link,
 the video is uploaded temporarily to a folder in your Google Drive and deleted as soon as that
@@ -37,10 +37,6 @@ network finishes. Facebook and Bluesky receive the file straight from your compu
 ## What you need
 
 You only need to set up the networks you'll use. Leave the others out of `--networks`.
-
-### Always
-
-- **Python 3.12+**
 
 ### Google Drive (for Instagram, Threads, TikTok, YouTube and Twitter/X)
 
@@ -51,15 +47,10 @@ You only need to set up the networks you'll use. Leave the others out of `--netw
 - Run `python -m src.scripts.authorize_drive` once. You log in, the token is saved, and the folder
   for the temporary copies is created. The folder id it prints goes into the `.env`.
 
-### Redirect URI (for Instagram and Buffer)
-
-- An `https` address of your choice, registered the same way in the Meta app and in the Buffer app.
-  Nothing needs to run there: you just copy the address with `?code=` from the browser bar.
-
 ### Facebook (Page)
 
 - A Facebook **Page** you admin.
-- An **app on Meta for Developers**.
+- An **app on Meta for Developers** (the same app is used for Instagram and Threads).
 - An **extended Page token** (one that doesn't expire) with `pages_show_list`, `pages_manage_posts` and
   `pages_read_engagement`. You can generate it in the Graph API Explorer.
 - In the `.env`: `FACEBOOK_PAGE_ID` and `FACEBOOK_PAGE_TOKEN`.
@@ -67,22 +58,23 @@ You only need to set up the networks you'll use. Leave the others out of `--netw
 ### Instagram
 
 - A **professional account** (creator or business).
-- In the same Meta app, the use case **"Manage messages and content on Instagram"** (API with Instagram
-  Login) with `instagram_business_basic` and `instagram_business_content_publish`. Add your account as an
-  **Instagram tester** and accept the invite at `instagram.com/accounts/manage_access/`.
+- In the Meta app, the use case **"Manage messages and content on Instagram"** with
+  `instagram_business_basic` and `instagram_business_content_publish`. While the app is in development
+  mode, add your account as an **Instagram tester** and accept the invite at
+  `instagram.com/accounts/manage_access/`.
 - In the `.env`: `INSTAGRAM_APP_ID`.
-- Save the token with `python -m src.scripts.save_instagram_token`. It accepts either the token from the
-  dashboard's "Generate token" button or the address with `?code=`. With the address, it asks for the
-  app secret.
-- The token lasts 60 days and renews itself on each post. If you go 60 days without posting, you have to
-  generate a new one.
+- Save the token with `python -m src.scripts.save_instagram_token` and paste the token from the
+  use case's "Generate token" button.
+- The token lasts 60 days and renews itself on each post. If you go 60 days without posting, generate a
+  new one.
 
 ### Threads
 
-- In the same Meta app, the use case **"Access the Threads API"** with `threads_basic` and
-  `threads_content_publish`. Add your account as a **Threads tester** and accept the invite in Threads:
-  Settings → More settings → Website permissions → Invites.
-- A token from the use case's **"User Token Generator"**, saved with `python -m src.scripts.save_threads_token`.
+- In the Meta app, the use case **"Access the Threads API"** with `threads_basic` and
+  `threads_content_publish`. While the app is in development mode, add your account as a
+  **Threads tester** and accept the invite in Threads: Settings → More settings → Website permissions → Invites.
+- Save the token with `python -m src.scripts.save_threads_token` and paste the token from the use case's
+  "User Token Generator".
 - Same 60-day rule as Instagram.
 
 ### TikTok, YouTube Shorts and Twitter/X (through Buffer)
@@ -90,11 +82,13 @@ You only need to set up the networks you'll use. Leave the others out of `--netw
 - A **Buffer account** with the channels connected. The free plan allows 3 channels, which is exactly
   TikTok + YouTube + Twitter/X.
 - An **app** at `publish.buffer.com/settings/api` with the scopes `account:read`, `posts:read` and
-  `posts:write`, and a redirect equal to `OAUTH_REDIRECT_URI`.
-- In the `.env`: `BUFFER_CLIENT_ID` and `BUFFER_CLIENT_SECRET`.
-- Save the token with `python -m src.scripts.save_buffer_token`, in two runs. Run it with no argument
-  and it prints the login link. Then run it again with the address that has `?code=`, in quotes.
-  The token renews itself.
+  `posts:write`.
+- A **redirect URI**: any `https` address of yours, registered in the Buffer app and put in
+  `OAUTH_REDIRECT_URI`. Nothing needs to run there: after logging in, the browser goes to that address
+  with `?code=...` in it, and you copy it.
+- In the `.env`: `BUFFER_CLIENT_ID`, `BUFFER_CLIENT_SECRET` and `OAUTH_REDIRECT_URI`.
+- Save the token with `python -m src.scripts.save_buffer_token`, in two runs. With no argument it prints
+  the login link. Then run it again passing the address with `?code=`, in quotes. The token renews itself.
 - Buffer's refresh token can only be used once, so don't use the same `buffer-token.json` on two computers.
 - Optional: `YOUTUBE_CATEGORY_ID` (default `20`, Gaming).
 
@@ -108,8 +102,6 @@ You only need to set up the networks you'll use. Leave the others out of `--netw
 
 ## Where each thing goes
 
-Every place you need to fill already exists in the project and says what goes there:
-
 | Where | What |
 |---|---|
 | `.env` | copy `.env.example` and fill in the empty fields of the networks you'll use |
@@ -122,12 +114,17 @@ Every place you need to fill already exists in the project and says what goes th
 
 ```bash
 python -m venv .venv
-.venv/Scripts/activate
+```
+
+Activate the venv: `.venv\Scripts\Activate.ps1` (Windows PowerShell), `source .venv/Scripts/activate`
+(Git Bash) or `source .venv/bin/activate` (Linux/macOS). Then:
+
+```bash
 pip install -r requirements.txt
 ```
 
-On Linux/macOS, activate with `source .venv/bin/activate`. `requirements-dev.txt` (ruff) is only needed
-if you're going to change the code. Every command runs from the project root, with the venv active.
+`requirements-dev.txt` (ruff) is only needed if you're going to change the code. Every command runs from
+the project root, with the venv active.
 
 ## Posting
 
@@ -145,6 +142,9 @@ python -m src.publish "my-video.mp4" --caption-file "clips/my-video.txt" --title
 For a different caption on one network, run that network alone with another `.txt`
 (e.g. `--networks bluesky --caption-file clips/my-video-bluesky.txt`).
 
+Each Buffer network waits 3 minutes after creating the post, so Buffer has time to download the video
+before the Drive copy is deleted. A run with all 7 networks takes a while.
+
 ### Limits checked before sending
 
 | Network | Limit |
@@ -161,7 +161,7 @@ At the end there's a summary with one line per network:
 | Status | Meaning |
 |---|---|
 | `PUBLICADO` | posted |
-| `ENVIADO` | TikTok, YouTube or Twitter/X: the post was created in Buffer, which publishes it by itself. Check the profile and **don't repost**. Buffer's status lags, sometimes 40+ min in "sending" |
+| `ENVIADO` | TikTok, YouTube or Twitter/X: the post was created in Buffer, which publishes it by itself. Check the profile and **don't repost**: Buffer's status can stay on "sending" long after the video is live |
 | `INCERTO` | **it may have been posted**. Check the network before trying again |
 | `FALHOU` | not posted. You can run that network again on its own |
 | `LOGIN` | a token or credential has to be redone (or the channel isn't connected in Buffer) |
@@ -173,9 +173,10 @@ deleted. Delete that file from the copies folder in your Drive.
 
 ## Using it with Claude Code
 
-`CLAUDE.md` describes a conversation flow: you say which video it is, you settle the caption together,
-you say "posta", and Claude posts one network at a time and reports each result. Preferences that are only
-yours (venv path, fixed hashtags, networks you don't use) go in a `CLAUDE.local.md`, which stays out of git.
+`CLAUDE.md` tells Claude Code how to post with you: you say which video it is, you agree on the caption,
+you give the go-ahead, and it posts one network at a time and reports each result. Preferences that are
+only yours (venv path, language, fixed hashtags, networks you don't use) go in a `CLAUDE.local.md`,
+which stays out of git.
 
 ## Structure
 
@@ -188,6 +189,6 @@ src/
 ├── drive.py           temporary public copy on Google Drive
 ├── google_oauth.py    Google credential from the refresh token
 ├── token_file.py      writes tokens atomically
-├── networks/          facebook, instagram, threads, meta_graph, buffer, tiktok, youtube, twitter, bluesky
+├── networks/          one file per network, plus meta_graph (shared by the Meta networks) and buffer
 └── scripts/           authorize_drive, save_instagram_token, save_threads_token, save_buffer_token
 ```
